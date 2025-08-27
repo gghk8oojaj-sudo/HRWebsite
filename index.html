@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بوابة برنامج الذكاء الاصطناعي لإدارة الموارد البشرية</title>
+  <meta name="description" content="صفحة عرض حديثة لبرنامج ذكاء اصطناعي خاص بمدراء وموظفي إدارة الموارد البشرية، مع وضع ليلي ونهاري، مساعد صوتي، وديمو تفاعلي للميزات." />
+  <!-- Tailwind CSS CDN (إصدار مستقل يعمل من ملف واحد) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- أيقونات Heroicons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Chart.js للرسوم البيانية -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* متغيرات ألوان قابلة للتخصيص بسرعة */
+    :root {
+      --brand-from: #0ea5e9; /* sky-500 */
+      --brand-to:   #38bdf8; /* sky-400 */
+      --brand-text: #0ea5e9; /* للروابط البارزة */
+    }
+    .brand-gradient { background-image: linear-gradient(135deg, var(--brand-from), var(--brand-to)); }
+    .text-brand { color: var(--brand-text); }
+    .ring-brand { --tw-ring-color: var(--brand-from); }
+
+    /* خلفية شبكية خفيفة أنيقة */
+    .mesh {
+      background: radial-gradient(1200px 600px at 90% -10%, rgba(14,165,233,.18), transparent 60%),
+                  radial-gradient(800px 400px at -10% 10%, rgba(56,189,248,.18), transparent 60%),
+                  radial-gradient(900px 500px at 50% 120%, rgba(14,165,233,.12), transparent 60%);
+    }
+
+    /* انتقالات لطيفة */
+    .soft { transition: all .25s ease; }
+
+    /* دعم الوضع الداكن */
+    html.dark { color-scheme: dark; }
+  </style>
+  <script>
+    // تفعيل/استرجاع وضع السمة (نهاري/ليلي) من التخزين المحلي
+    const storeTheme = (val) => localStorage.setItem('theme', val)
+    const loadTheme = () => localStorage.getItem('theme')
+    ;(() => {
+      const pref = loadTheme();
+      if (pref === 'dark' || (!pref && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+        document.documentElement.dataset.theme = 'dark'
+      }
+    })()
+  </script>
+</head>
+<body class="font-[Inter,system-ui] bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100 selection:bg-sky-200/60 selection:text-slate-900">
+  <!-- شريط علوي ثابت -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/60 dark:border-slate-800/80 backdrop-blur bg-white/75 dark:bg-slate-950/60">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div id="logo" class="w-10 h-10 rounded-2xl brand-gradient shadow-sm grid place-items-center text-white text-xl font-bold">HR</div>
+        <div class="leading-tight">
+          <h1 class="text-base md:text-lg font-extrabold tracking-tight">بوابة الذكاء الاصطناعي للموارد البشرية</h1>
+          <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400">مدراء وموظفون · أداء · خدمة ذاتية · صوتيات</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-5 text-sm">
+        <a class="hover:underline soft" href="#features">الميزات</a>
+        <a class="hover:underline soft" href="#demo">العرض الحي</a>
+        <a class="hover:underline soft" href="#links">روابط رسمية</a>
+        <a class="hover:underline soft" href="#customize">تخصيص</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <!-- زر الوضع نهاري/ليلي -->
+        <button id="themeToggle" class="soft w-10 h-10 grid place-items-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900" aria-label="تبديل السمة">
+          <i class="ph ph-moon text-lg hidden dark:block"></i>
+          <i class="ph ph-sun-dim text-lg dark:hidden"></i>
+        </button>
+        <a href="#demo" class="soft hidden sm:inline-flex items-center gap-2 px-4 h-10 rounded-xl text-sm font-semibold text-white brand-gradient shadow-md hover:opacity-90">
+          جرب الآن <i class="ph ph-magic-wand"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- هيرو -->
+  <section class="mesh relative">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-14">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-snug">
+            برنامج عالمي لــ <span class="text-brand">إدارة الموارد البشرية</span> بذكاء اصطناعي وصوتيات
+          </h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-400 text-lg">
+            منصة موحدة لمدراء وموظفي الموارد البشرية: إدارة الموظفين، التحليلات الفورية، أتمتة السياسات، دردشة ذكاء اصطناعي بالعربية، وأوامر صوتية.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#demo" class="soft inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white brand-gradient shadow-md hover:opacity-90">
+              ابدأ العرض الحي <i class="ph ph-play"></i>
+            </a>
+            <a href="#features" class="soft inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900">
+              استكشف الميزات <i class="ph ph-list"></i>
+            </a>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-5 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2"><i class="ph ph-shield-check"></i> خصوصية مؤسسية</div>
+            <div class="flex items-center gap-2"><i class="ph ph-sparkle"></i> دعم عربي كامل</div>
+            <div class="flex items-center gap-2"><i class="ph ph-gear-six"></i> قابل للتخصيص</div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl">
+           <img id="heroImage" src="hero.jpg" 
+     alt="لوحة معلومات موارد بشرية" 
+     class="w-full h-[360px] object-cover" />
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-3 text-xs text-slate-600 dark:text-slate-400">
+            <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><i class="ph ph-chart-pie"></i> مؤشرات فورية</div>
+            <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><i class="ph ph-robot"></i> مساعد ذكي</div>
+            <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><i class="ph ph-microphone"></i> أوامر صوتية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الميزات -->
+  <section id="features" class="py-14 bg-slate-50 dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <h3 class="text-2xl md:text-3xl font-extrabold">الميزات الأساسية</h3>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">كل ما تحتاجه إدارة الموارد البشرية الحديثة في واجهة واحدة.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- بطاقة -->
+        <article class="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 soft hover:shadow-lg">
+          <i class="ph ph-robot text-2xl"></i>
+          <h4 class="mt-3 font-bold">مساعد HR بالعربية</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">إجابة فورية على سياسات الإجازات، الحضور، الوصف الوظيفي، وإجراءات التوظيف—مع قوالب جاهزة.</p>
+        </article>
+        <article class="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 soft hover:shadow-lg">
+          <i class="ph ph-microphone text-2xl"></i>
+          <h4 class="mt-3 font-bold">أوامر صوتية</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">تسجيل حضور، طلب إجازة، أو إنشاء تقرير بالأوامر الصوتية باستخدام Web Speech API.</p>
+        </article>
+        <article class="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 soft hover:shadow-lg">
+          <i class="ph ph-chart-line-up text-2xl"></i>
+          <h4 class="mt-3 font-bold">لوحة مؤشرات فورية</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">معدل الدوران، الغياب، وقت التوظيف، والرضا الوظيفي—مع رسوم بيانية حية.</p>
+        </article>
+        <article class="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 soft hover:shadow-lg">
+          <i class="ph ph-user-gear text-2xl"></i>
+          <h4 class="mt-3 font-bold">ملفات موظفين ذكية</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">بحث متقدم، فلاتر، واستيراد CSV—كلها من المتصفح.</p>
+        </article>
+        <article class="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 soft hover:shadow-lg">
+          <i class="ph ph-lock-key text-2xl"></i>
+          <h4 class="mt-3 font-bold">أمان وخصوصية</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">جلسات محلية، عدم إرسال بيانات حساسة—عرض تجريبي آمن.</p>
+        </article>
+        <article class="p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 soft hover:shadow-lg">
+          <i class="ph ph-palette text-2xl"></i>
+          <h4 class="mt-3 font-bold">تخصيص الهوية</h4>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">شعارك، ألوانك، وصورك—غيّرها فورًا بدون كود مع عناصر التحكم بالأسفل.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- عرض حي -->
+  <section id="demo" class="py-14">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <h3 class="text-2xl md:text-3xl font-extrabold">العرض الحي التفاعلي</h3>
+        <div class="text-xs text-slate-500 dark:text-slate-400">* البيانات تجريبية لعرض الفكرة</div>
+      </div>
+
+      <!-- تبويبات -->
+      <div class="mt-6 grid gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button data-tab="chat" class="tab-btn active px-4 h-10 rounded-xl border border-slate-200 dark:border-slate-800">مساعد الذكاء الاصطناعي</button>
+          <button data-tab="voice" class="tab-btn px-4 h-10 rounded-xl border border-slate-200 dark:border-slate-800">المساعد الصوتي</button>
+          <button data-tab="people" class="tab-btn px-4 h-10 rounded-xl border border-slate-200 dark:border-slate-800">دليل الموظفين</button>
+          <button data-tab="kpi" class="tab-btn px-4 h-10 rounded-xl border border-slate-200 dark:border-slate-800">مؤشرات الأداء</button>
+        </div>
+
+        <!-- محتوى التبويبات -->
+        <div class="tab-content p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+          <!-- Chat -->
+          <div id="tab-chat">
+            <div class="text-sm text-slate-500 dark:text-slate-400 mb-3">اكتب سؤالك عن سياسة الإجازات أو الحضور…</div>
+            <div id="chatBox" class="h-64 overflow-y-auto p-3 bg-slate-50 dark:bg-slate-900/50 rounded-2xl space-y-3"></div>
+            <div class="mt-3 flex gap-2">
+              <input id="chatInput" class="flex-1 h-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent px-4" placeholder="مثال: كم رصيد الإجازة السنوية؟" />
+              <button id="sendBtn" class="soft px-4 h-12 rounded-xl text-white brand-gradient">إرسال</button>
+            </div>
+          </div>
+
+          <!-- Voice -->
+          <div id="tab-voice" class="hidden">
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">انقر تسجيل ثم تحدّث: "سجّل حضور عهود الغامدي اليوم".
+              سيتم تحويل الصوت لنص والإجابة بنطق آلي (قد يتطلب المتصفح كروم).</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="recBtn" class="px-4 h-12 rounded-xl border border-slate-200 dark:border-slate-800"><i class="ph ph-microphone"></i> تسجيل</button>
+              <button id="speakBtn" class="px-4 h-12 rounded-xl border border-slate-200 dark:border-slate-800"><i class="ph ph-speaker-high"></i> نطق الرد</button>
+            </div>
+            <textarea id="voiceText" class="mt-3 w-full h-40 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent p-3" placeholder="سيظهر النص المحوّل هنا…"></textarea>
+          </div>
+
+          <!-- People -->
+          <div id="tab-people" class="hidden">
+            <div class="flex flex-wrap gap-3 items-center">
+              <input id="filterName" class="h-11 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent px-4" placeholder="فلترة بالاسم" />
+              <select id="filterDept" class="h-11 rounded-xl border border-slate-200 dark:border-slate-800 bg-transparent px-4">
+                <option value="">كل الإدارات</option>
+                <option>شؤون الموظفين</option>
+                <option>التوظيف</option>
+                <option>التطوير</option>
+                <option>الرواتب</option>
+              </select>
+              <button id="exportCsv" class="px-4 h-11 rounded-xl border border-slate-200 dark:border-slate-800"><i class="ph ph-download"></i> تصدير CSV</button>
+            </div>
+            <div class="overflow-x-auto mt-4">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-right text-slate-500 dark:text-slate-400">
+                    <th class="py-2">الاسم</th>
+                    <th class="py-2">الإدارة</th>
+                    <th class="py-2">المسمى</th>
+                    <th class="py-2">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="peopleRows" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- KPI -->
+          <div id="tab-kpi" class="hidden">
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">معدل الدوران</div>
+                <div id="kpiTurn" class="text-2xl font-extrabold">12.4%</div>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">الغياب</div>
+                <div id="kpiAbs" class="text-2xl font-extrabold">2.1%</div>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">وقت التوظيف</div>
+                <div id="kpiHires" class="text-2xl font-extrabold">28 يوم</div>
+              </div>
+            </div>
+            <div class="mt-6 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+              <canvas id="kpiChart" height="120"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- روابط رسمية (ستايل بوابات حكومية/جامعات) -->
+  <section id="links" class="py-14 bg-slate-50 dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <h3 class="text-2xl md:text-3xl font-extrabold">روابط سريعة رسمية</h3>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">نمط بطاقات كبيرة يشبه بوابات الوزارات والجامعات.</p>
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <a class="soft group p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:shadow-lg" href="https://www.moh.gov.sa" target="_blank" rel="noopener">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold">وزارة الصحة</h4><i class="ph ph-arrow-up-right"></i>
+          </div>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">خدمات ومنصات صحية رسمية.</p>
+        </a>
+        <a class="soft group p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:shadow-lg" href="https://www.moe.gov.sa" target="_blank" rel="noopener">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold">وزارة التعليم</h4><i class="ph ph-arrow-up-right"></i>
+          </div>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">لوائح ومنصات التعليم.</p>
+        </a>
+        <a class="soft group p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:shadow-lg" href="https://bu.edu.sa" target="_blank" rel="noopener">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold">جامعة الباحة</h4><i class="ph ph-arrow-up-right"></i>
+          </div>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">بوابة الجامعة والخدمات الإلكترونية.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- التخصيص السريع -->
+  <section id="customize" class="py-14">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <h3 class="text-2xl md:text-3xl font-extrabold">خصّص الهوية خلال دقيقة</h3>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">اختر تدرج أزرق، ارفع شعارك وصورة الواجهة ليظهر فورًا.</p>
+      <div class="mt-6 grid lg:grid-cols-3 gap-5 items-start">
+        <div class="p-5 rounded-3xl border border-slate-200 dark:border-slate-800">
+          <label class="block text-sm mb-1">اختر التدرّج</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button class="gradBtn h-10 rounded-xl brand-gradient" data-from="#0ea5e9" data-to="#38bdf8" title="Sky"></button>
+            <button class="gradBtn h-10 rounded-xl" style="background-image:linear-gradient(135deg,#0284c7,#22d3ee)" data-from="#0284c7" data-to="#22d3ee" title="Blue/Cyan"></button>
+            <button class="gradBtn h-10 rounded-xl" style="background-image:linear-gradient(135deg,#2563eb,#06b6d4)" data-from="#2563eb" data-to="#06b6d4" title="Indigo/Teal"></button>
+          </div>
+          <label class="block text-sm mt-4 mb-1">لون النص المميّز</label>
+          <input id="brandText" type="color" value="#0ea5e9" class="w-24 h-10 rounded-xl border border-slate-200 dark:border-slate-800" />
+        </div>
+        <div class="p-5 rounded-3xl border border-slate-200 dark:border-slate-800">
+          <label class="block text-sm mb-1">ارفع الشعار (PNG)</label>
+          <input id="logoInput" type="file" accept="image/png,image/jpeg" class="block w-full" />
+          <div class="text-xs text-slate-500 mt-2">سيتم قصّه داخل مربع وتهيئته تلقائيًا.</div>
+        </div>
+        <div class="p-5 rounded-3xl border border-slate-200 dark:border-slate-800">
+          <label class="block text-sm mb-1">صورة الهيرو (JPG/PNG)</label>
+          <input id="heroInput" type="file" accept="image/png,image/jpeg" class="block w-full" />
+          <div class="text-xs text-slate-500 mt-2">استبدل الصورة الرئيسية فورًا بدون كود.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تذييل -->
+  <footer class="py-8 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-sm text-slate-500 flex flex-wrap gap-4 items-center justify-between">
+      <div>© <span id="year"></span> منصة الذكاء الاصطناعي للموارد البشرية</div>
+      <div class="flex items-center gap-4">
+        <a class="hover:underline" href="#">سياسة الخصوصية</a>
+        <a class="hover:underline" href="#">شروط الاستخدام</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- سكربتات الواجهة -->
+  <script>
+    // سنة ديناميكية
+    document.getElementById('year').textContent = new Date().getFullYear()
+
+    // تبديل السمة
+    const themeBtn = document.getElementById('themeToggle')
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark')
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+      storeTheme(isDark ? 'dark' : 'light')
+    })
+
+    // تبويبات العرض الحي
+    const tabBtns = [...document.querySelectorAll('.tab-btn')]
+    const tabs = {
+      chat: document.getElementById('tab-chat'),
+      voice: document.getElementById('tab-voice'),
+      people: document.getElementById('tab-people'),
+      kpi: document.getElementById('tab-kpi')
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active','bg-slate-100','dark:bg-slate-900'))
+      btn.classList.add('active','bg-slate-100','dark:bg-slate-900')
+      Object.values(tabs).forEach(el => el.classList.add('hidden'))
+      tabs[btn.dataset.tab].classList.remove('hidden')
+    }))
+
+    // --- مساعد الذكاء الاصطناعي (تجريبي محلي) ---
+    const chatBox = document.getElementById('chatBox')
+    const chatInput = document.getElementById('chatInput')
+    const sendBtn = document.getElementById('sendBtn')
+
+    const canned = [
+      {q: /إجازة|رصيد|سنة/i, a: 'سياسة الإجازة السنوية: 30 يومًا عمل للموظف بدوام كامل، تُرحّل حتى 90 يومًا من السنة التالية بموافقة المدير.'},
+      {q: /حضور|انصراف|بصمة/i, a: 'الحضور يُسجّل عبر التطبيق أو البصمة. التأخير حتى 10 دقائق مسموح بمرونة شهرية، وما زاد يُخصم آليًا.'},
+      {q: /راتب|بدل|سلم/i, a: 'صرف الرواتب نهاية كل شهر ميلادي. البدلات تُضاف وفق المسمى الوظيفي والدرجة المعتمدة.'},
+      {q: /توظيف|مقابلة|ترشيح/i, a: 'عملية التوظيف: فرز – مقابلة – عرض وظيفي – توظيف. متوسط المدة 28 يومًا مدعومًا بالأتمتة.'}
+    ]
+
+    const addMsg = (role, text) => {
+      const wrap = document.createElement('div')
+      wrap.className = `flex ${role==='user' ? 'justify-end' : 'justify-start'}`
+      const bub = document.createElement('div')
+      bub.className = `max-w-[80%] px-3 py-2 rounded-2xl text-sm ${role==='user' ? 'bg-sky-500 text-white rounded-br-sm' : 'bg-slate-200 dark:bg-slate-800 rounded-bl-sm'}`
+      bub.textContent = text
+      wrap.appendChild(bub)
+      chatBox.appendChild(wrap)
+      chatBox.scrollTop = chatBox.scrollHeight
+    }
+
+    const mockAI = (text) => {
+      const hit = canned.find(c => c.q.test(text))
+      return hit ? hit.a : 'سأحلّل سؤالك وأعرض الإجابة وفق السياسات المعتمدة وإجراءات الشركة. (نموذج توضيحي محلي)'
+    }
+
+    const send = () => {
+      const v = chatInput.value.trim(); if(!v) return
+      addMsg('user', v)
+      chatInput.value = ''
+      setTimeout(() => addMsg('ai', mockAI(v)), 300)
+    }
+
+    chatInput.addEventListener('keydown', e => { if(e.key==='Enter') send() })
+    sendBtn.addEventListener('click', send)
+
+    // --- المساعد الصوتي ---
+    const recBtn = document.getElementById('recBtn')
+    const speakBtn = document.getElementById('speakBtn')
+    const voiceText = document.getElementById('voiceText')
+
+    let recognition
+    if ('webkitSpeechRecognition' in window) {
+      recognition = new webkitSpeechRecognition()
+      recognition.lang = 'ar-SA'
+      recognition.continuous = false
+      recognition.interimResults = false
+      recognition.onresult = (e) => {
+        const txt = e.results[0][0].transcript
+        voiceText.value = txt + '\n---\nرد تجريبي: تم تسجيل الطلب.'
+      }
+    } else {
+      recBtn.disabled = true
+      recBtn.title = 'المتصفح لا يدعم التعرف على الصوت (جرّب Chrome)'
+    }
+
+    recBtn?.addEventListener('click', () => recognition && recognition.start())
+
+    speakBtn.addEventListener('click', () => {
+      const msg = new SpeechSynthesisUtterance(voiceText.value || 'مرحباً! كيف أساعدك اليوم؟')
+      msg.lang = 'ar-SA'
+      speechSynthesis.speak(msg)
+    })
+
+    // --- دليل الموظفين ---
+    const people = [
+      {name:'محمد الزهراني', dept:'شؤون الموظفين', title:'أخصائي موارد بشرية', status:'على رأس العمل'},
+      {name:'نورة القحطاني', dept:'التوظيف', title:'منسقة توظيف', status:'إجازة'},
+      {name:'رنا الزهراني', dept:'التطوير', title:'مدرب داخلي', status:'على رأس العمل'},
+      {name:'أحمد الغامدي', dept:'الرواتب', title:'محاسب رواتب', status:'على رأس العمل'},
+      {name:'عهود الغامدي', dept:'التطوير', title:'محللة تعلم وتطوير', status:'مهمّة عمل'},
+    ]
+
+    const rows = document.getElementById('peopleRows')
+    const filterName = document.getElementById('filterName')
+    const filterDept = document.getElementById('filterDept')
+
+    const renderRows = () => {
+      const n = filterName.value.trim()
+      const d = filterDept.value
+      const filtered = people.filter(p => (!n || p.name.includes(n)) && (!d || p.dept===d))
+      rows.innerHTML = filtered.map(p => `<tr><td class="py-2">${p.name}</td><td>${p.dept}</td><td>${p.title}</td><td>${p.status}</td></tr>`).join('')
+    }
+    filterName.addEventListener('input', renderRows)
+    filterDept.addEventListener('change', renderRows)
+    renderRows()
+
+    // تصدير CSV
+    document.getElementById('exportCsv').addEventListener('click', () => {
+      const header = 'الاسم,الإدارة,المسمى,الحالة\n'
+      const body = people.map(p => `${p.name},${p.dept},${p.title},${p.status}`).join('\n')
+      const blob = new Blob([header+body], {type:'text/csv;charset=utf-8;'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url; a.download = 'employees.csv'; a.click()
+      URL.revokeObjectURL(url)
+    })
+
+    // --- مؤشرات الأداء + Chart.js ---
+    const ctx = document.getElementById('kpiChart')
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],
+        datasets: [
+          { label: 'الغياب %', data: [2.2,2.0,2.4,2.1,2.3,2.0,2.2,2.1,2.3,2.2,2.1,2.0] },
+          { label: 'الدوران %', data: [12,11,13,12,12.5,12.2,12.7,12.4,12.6,12.3,12.1,12.0] }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: false } }
+      }
+    })
+
+    // --- التخصيص: تدرج + نص ---
+    const gradBtns = document.querySelectorAll('.gradBtn')
+    gradBtns.forEach(b => b.addEventListener('click', () => {
+      document.documentElement.style.setProperty('--brand-from', b.dataset.from)
+      document.documentElement.style.setProperty('--brand-to', b.dataset.to)
+      document.querySelectorAll('.brand-gradient').forEach(el => el.style.backgroundImage = `linear-gradient(135deg, ${b.dataset.from}, ${b.dataset.to})`)
+    }))
+    document.getElementById('brandText').addEventListener('input', (e) => {
+      document.documentElement.style.setProperty('--brand-text', e.target.value)
+    })
+
+    // --- تخصيص: الشعار ---
+    document.getElementById('logoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0]; if(!file) return
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image(); img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 160; canvas.width = size; canvas.height = size
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0000'; ctx.fillRect(0,0,size,size)
+          // قص مع حواف مستديرة
+          ctx.save();
+          const r = 28
+          ctx.beginPath();
+          ctx.moveTo(r,0); ctx.arcTo(size,0,size,size,r); ctx.arcTo(size,size,0,size,r); ctx.arcTo(0,size,0,0,r); ctx.arcTo(0,0,size,0,r); ctx.closePath();
+          ctx.clip();
+          // رسم الصورة مع احتواء
+          const ratio = Math.min(size/img.width, size/img.height)
+          const w = img.width*ratio, h = img.height*ratio
+          const x = (size-w)/2, y=(size-h)/2
+          ctx.drawImage(img,x,y,w,h)
+          ctx.restore()
+          document.getElementById('logo').style.backgroundImage = `url(${canvas.toDataURL('image/png')})`
+          document.getElementById('logo').textContent = ''
+        }
+        img.src = fr.result
+      }
+      fr.readAsDataURL(file)
+    })
+
+    // --- تخصيص: صورة الهيرو ---
+    document.getElementById('heroInput').addEventListener('change', (e) => {
+      const file = e.target.files[0]; if(!file) return
+      const url = URL.createObjectURL(file)
+      document.getElementById('heroImage').src = url
+    })
+  </script>
+</body>
+</html>
